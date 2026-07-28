@@ -6,9 +6,23 @@
 <script src="https://onair.test.tweenly.io/scripts/tweenly.umd.cjs"></script>
 <script src="https://onair.test.tweenly.io/scripts/sc.umd.cjs"></script>
 <script>
-  // apiKey a id se předávají v URL: ?apiKey=...&id=1
-  // URL parametry mají přednost před tímto configem (tweenly-lib/src/live/index.ts)
-  const live = tweenly.createLive({ baseUrl: 'https://tweenly.streamcircle.com/be', id: '1' })
+  // Nasazená tweenly-lib bere apiKey a id výhradně z tohoto configu a posílá
+  // apiKey jako hlavičku x-api-key (URL parametry sama nečte).
+  // Aby klíč nemusel být v public repu, načteme ho tady z URL:
+  //   ?apiKey=<klíč>&id=<číslo>
+  const params = new URLSearchParams(location.search)
+  const apiKey = params.get('apiKey') || ''
+  const id = params.get('id') || '1'
+
+  if (!apiKey) {
+    console.error('Chybí ?apiKey= v URL — requesty skončí na 401.')
+  }
+
+  const live = tweenly.createLive({
+    baseUrl: 'https://tweenly.streamcircle.com/be',
+    id,
+    apiKey,
+  })
   live.init()
 </script>
 <body></body>
