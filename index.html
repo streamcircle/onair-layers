@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<head>
+<meta version=''>
+<meta charset='UTF-8'>
+</head>
+<script src="https://onair.test.tweenly.io/scripts/tweenly.umd.cjs"></script>
+<script src="https://onair.test.tweenly.io/scripts/sc.umd.cjs"></script>
+<script>
+  // apiKey a id se předávají v URL: ?apiKey=...&id=1
+  // URL parametry mají přednost před tímto configem (tweenly-lib/src/live/index.ts)
+  const live = tweenly.createLive({ baseUrl: 'https://tweenly.streamcircle.com/be', id: '1' })
+  live.init()
+</script>
+<body></body>
+</html>
